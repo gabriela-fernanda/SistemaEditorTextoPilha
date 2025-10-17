@@ -16,7 +16,7 @@ namespace SistemaEditorTextoPilha
         }
 
 
-        public void Digitar(string texto)
+        public void Digitar(Texto texto)
         {
             Historico.Empilhar(texto);
         }
@@ -29,8 +29,8 @@ namespace SistemaEditorTextoPilha
             }
             else
             {
-                string textoRemovido = Historico.Desempilhar();
-                Console.WriteLine($"O '{textoRemovido}' foi desfeito.");
+                Texto textoRemovido = Historico.Desempilhar();
+                Console.WriteLine(textoRemovido.ToString());
             }
         }
 

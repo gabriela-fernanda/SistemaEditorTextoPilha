@@ -8,12 +8,17 @@ namespace SistemaEditorTextoPilha
 {
     public class Pilha
     {
-        public string[] TextoDigitado = new string[10];
-        public int Topo = -1;
+        public Texto Topo { get; set; }
+        public int Contador = 0;
+
+        public Pilha()
+        {
+            Topo = null;
+        }
 
         public bool EstaVazia()
         {
-            if(Topo == -1)
+            if(this.Topo == null)
                 return true;
             else
                 return false;
@@ -22,40 +27,47 @@ namespace SistemaEditorTextoPilha
 
         public bool EstaCheia()
         {
-            if(Topo == TextoDigitado.Length -1)
+            if(Contador == 10)
                 return true;
             else
                 return false;
         }
 
-        public void Empilhar(string item)
+        public void Empilhar(Texto item)
         {
             if (EstaCheia())
             {
-                Console.WriteLine("A pilha esta cheia");
+                Console.WriteLine("\nA pilha esta cheia");
+            }
+            else if (EstaVazia())
+            {
+                this.Topo = item;
+                Contador++;
             }
             else
             {
-                Topo++;
-                TextoDigitado[Topo] = item;
+                item.Proximo = this.Topo;
+                this.Topo = item;
+                Contador++;
             }
-        }
+            }
+        
 
-        public string Desempilhar()
+        public Texto Desempilhar()
         {
             if(EstaVazia())
             {
-                return "A pilha esta vazia";
+                return null;
             }
             else
             {
-                string aux = TextoDigitado[Topo];
-                Topo--;
+                Texto aux = this.Topo;
+                this.Topo = this.Topo.Proximo;
                 return aux;
             }
         }
 
-        public string TopoPilha()
+        public Texto TopoPilha()
         {
             if (EstaVazia())
             {
@@ -63,7 +75,7 @@ namespace SistemaEditorTextoPilha
             }
             else
             {
-                return TextoDigitado[Topo];
+                return this.Topo;
             }
         }
 
@@ -71,13 +83,16 @@ namespace SistemaEditorTextoPilha
         {
             if (EstaVazia())
             {
-                Console.WriteLine("A pilha esta vazia");
+                Console.WriteLine("\nA pilha esta vazia");
             }
             else
             {
-                for(int i = Topo; i >= 0; i--)
+                Texto aux = this.Topo;
+                while(aux != null)
                 {
-                    Console.WriteLine(TextoDigitado[i]);
+                    Console.WriteLine();
+                    Console.WriteLine("\nTexto digitado = " + aux.TextoDigitado);
+                    aux = aux.Proximo;
                 }
             }
         }
